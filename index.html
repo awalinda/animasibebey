@@ -3,7 +3,8 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#101820">
 <title>Kace & Bebey</title>
 
 <style>
@@ -13,20 +14,28 @@
     box-sizing: border-box;
 }
 
-body {
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
     background: #101820;
     color: white;
-    font-family: Arial, sans-serif;
-    overflow: hidden;
 }
 
 .container {
+    position: relative;
     width: 100%;
     height: 100vh;
-    min-height: 500px;
-    position: relative;
+    height: 100svh;
+    min-height: 420px;
     overflow: hidden;
-    background: linear-gradient(#101b29, #203b35 70%, #14251f);
+    isolation: isolate;
+    background: linear-gradient(
+        #101b29 0%,
+        #203b35 70%,
+        #14251f 100%
+    );
 }
 
 /* BINTANG */
@@ -40,6 +49,7 @@ body {
         radial-gradient(1px 1px at 45% 10%, white 90%, transparent),
         radial-gradient(2px 2px at 10% 45%, white 90%, transparent);
     opacity: .6;
+    pointer-events: none;
 }
 
 /* HUTAN */
@@ -49,6 +59,7 @@ body {
     width: 100%;
     height: 48%;
     background: linear-gradient(transparent, #101d19);
+    pointer-events: none;
 }
 
 .tree {
@@ -57,13 +68,35 @@ body {
     width: 100px;
     height: 260px;
     background: #101c19;
-    clip-path: polygon(50% 0, 100% 45%, 75% 45%, 100% 75%, 65% 75%, 65% 100%, 35% 100%, 35% 75%, 0 75%, 25% 45%, 0 45%);
+    clip-path: polygon(
+        50% 0, 100% 45%, 75% 45%,
+        100% 75%, 65% 75%, 65% 100%,
+        35% 100%, 35% 75%, 0 75%,
+        25% 45%, 0 45%
+    );
 }
 
-.tree:nth-child(1) { left: 2%; height: 280px; }
-.tree:nth-child(2) { left: 17%; height: 210px; transform: scale(.8); }
-.tree:nth-child(3) { right: 4%; height: 300px; }
-.tree:nth-child(4) { right: 20%; height: 230px; transform: scale(.85); }
+.tree:nth-child(1) {
+    left: 2%;
+    height: 280px;
+}
+
+.tree:nth-child(2) {
+    left: 17%;
+    height: 210px;
+    transform: scale(.8);
+}
+
+.tree:nth-child(3) {
+    right: 4%;
+    height: 300px;
+}
+
+.tree:nth-child(4) {
+    right: 20%;
+    height: 230px;
+    transform: scale(.85);
+}
 
 .ground {
     position: absolute;
@@ -81,24 +114,29 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
+    z-index: 2;
 }
 
+/* KARAKTER */
 .characters {
     position: absolute;
-    bottom: 13%;
+    bottom: 15%;
+    left: 0;
     width: 100%;
     display: flex;
     justify-content: center;
     align-items: flex-end;
-    gap: 100px;
-    transition: all 1s ease;
+    gap: clamp(35px, 10vw, 100px);
+    transition: gap 1s ease;
+    will-change: transform;
 }
 
 .person {
     width: 65px;
     height: 175px;
     position: relative;
-    transition: all 1s ease;
+    flex: 0 0 65px;
+    transition: transform 1s ease;
 }
 
 /* KEPALA */
@@ -164,13 +202,13 @@ body {
     transform: rotate(-25deg);
 }
 
-/* GERAKAN */
+/* GERAKAN KARAKTER */
 .characters.meet {
-    gap: 180px;
+    gap: clamp(75px, 18vw, 180px);
 }
 
 .characters.close {
-    gap: 15px;
+    gap: clamp(0px, 2vw, 15px);
 }
 
 .characters.hug {
@@ -190,8 +228,12 @@ body {
 }
 
 @keyframes shake {
-    from { transform: translateY(0); }
-    to { transform: translateY(5px); }
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(5px);
+    }
 }
 
 .characters.run {
@@ -203,31 +245,41 @@ body {
 }
 
 @keyframes running {
-    from { transform: translateY(0) rotate(-5deg); }
-    to { transform: translateY(-9px) rotate(5deg); }
+    from {
+        transform: translateY(0) rotate(-5deg);
+    }
+    to {
+        transform: translateY(-9px) rotate(5deg);
+    }
 }
 
 @keyframes runTogether {
-    0% { transform: translateX(45vw); }
-    100% { transform: translateX(-120vw); }
+    0% {
+        transform: translateX(45vw);
+    }
+    100% {
+        transform: translateX(-120vw);
+    }
 }
 
 /* TEKS CERITA */
 .dialogue {
     position: absolute;
-    top: 12%;
+    top: 11%;
     left: 50%;
     transform: translateX(-50%);
-    width: 90%;
-    max-width: 650px;
+    width: min(90%, 650px);
+    padding: 0 8px;
     text-align: center;
-    font-size: clamp(18px, 3vw, 27px);
+    font-size: clamp(16px, 2.7vw, 27px);
     font-weight: bold;
     line-height: 1.5;
     color: #fff;
     text-shadow: 0 2px 12px rgba(0,0,0,.7);
     opacity: 0;
     transition: opacity .7s ease;
+    overflow-wrap: break-word;
+    z-index: 5;
 }
 
 .dialogue.show {
@@ -236,7 +288,7 @@ body {
 
 .name {
     display: block;
-    font-size: 13px;
+    font-size: clamp(11px, 1.5vw, 13px);
     letter-spacing: 3px;
     color: #e6c78d;
     margin-bottom: 10px;
@@ -249,22 +301,34 @@ body {
     top: -100px;
     left: 50%;
     transform: translateX(-50%);
-    width: 90%;
-    max-width: 750px;
+    width: min(90%, 750px);
+    padding: 0 10px;
     text-align: center;
-    font-size: clamp(17px, 3vw, 25px);
+    font-size: clamp(16px, 2.8vw, 25px);
     line-height: 1.5;
     color: #fff0d3;
     font-weight: bold;
     text-shadow: 0 2px 12px #000;
     animation: fallText 5s ease forwards;
+    z-index: 6;
+    overflow-wrap: break-word;
 }
 
 @keyframes fallText {
-    0% { top: -100px; opacity: 0; }
-    15% { opacity: 1; }
-    75% { opacity: 1; }
-    100% { top: 35%; opacity: 0; }
+    0% {
+        top: -100px;
+        opacity: 0;
+    }
+    15% {
+        opacity: 1;
+    }
+    75% {
+        opacity: 1;
+    }
+    100% {
+        top: 35%;
+        opacity: 0;
+    }
 }
 
 /* ADEGAN LDR */
@@ -274,6 +338,7 @@ body {
     display: none;
     align-items: center;
     justify-content: center;
+    z-index: 4;
 }
 
 .ldr.show {
@@ -292,7 +357,7 @@ body {
 
 .ldr-person {
     position: absolute;
-    bottom: 18%;
+    bottom: 17%;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -331,31 +396,37 @@ body {
 
 .ldr-title {
     position: absolute;
-    top: 12%;
-    width: 90%;
+    top: 11%;
+    width: min(90%, 700px);
+    padding: 0 10px;
     text-align: center;
-    font-size: clamp(20px, 4vw, 30px);
+    font-size: clamp(18px, 3.5vw, 30px);
     font-weight: bold;
+    line-height: 1.5;
 }
 
 .ldr-dialogue {
     position: absolute;
     top: 25%;
     text-align: center;
-    width: 90%;
-    font-size: 18px;
+    width: min(90%, 700px);
+    padding: 0 10px;
+    font-size: clamp(14px, 2.5vw, 18px);
     line-height: 1.8;
 }
 
 /* TOMBOL */
 .controls {
     position: absolute;
-    bottom: 25px;
+    bottom: max(20px, env(safe-area-inset-bottom));
     left: 50%;
     transform: translateX(-50%);
     z-index: 10;
     display: flex;
+    justify-content: center;
+    align-items: center;
     gap: 12px;
+    width: calc(100% - 24px);
 }
 
 button {
@@ -368,6 +439,7 @@ button {
     cursor: pointer;
     font-size: 14px;
     transition: .3s;
+    white-space: nowrap;
 }
 
 button:hover {
@@ -375,31 +447,237 @@ button:hover {
     transform: translateY(-3px);
 }
 
-@media(max-width: 600px) {
+button:disabled {
+    opacity: .7;
+    cursor: not-allowed;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
     .characters {
-        gap: 65px;
-        bottom: 17%;
+        bottom: 16%;
     }
 
     .characters.meet {
-        gap: 100px;
+        gap: clamp(70px, 15vw, 130px);
     }
 
-    .person {
-        transform: scale(.85);
-        transform-origin: bottom;
+    .ldr-person.left {
+        left: 13%;
+    }
+
+    .ldr-person.right {
+        right: 13%;
+    }
+}
+
+/* HP */
+@media (max-width: 600px) {
+    .container {
+        min-height: 420px;
+    }
+
+    .forest {
+        height: 42%;
     }
 
     .tree {
-        transform: scale(.7);
+        width: 75px;
+        transform: scale(.75);
         transform-origin: bottom;
     }
 
-    .ldr-person.left { left: 8%; }
-    .ldr-person.right { right: 8%; }
+    .tree:nth-child(1) {
+        left: -10px;
+    }
+
+    .tree:nth-child(2) {
+        left: 12%;
+        height: 190px;
+    }
+
+    .tree:nth-child(3) {
+        right: -10px;
+    }
+
+    .tree:nth-child(4) {
+        right: 12%;
+        height: 190px;
+    }
+
+    .characters {
+        bottom: 17%;
+        gap: 35px;
+    }
+
+    .characters.meet {
+        gap: clamp(70px, 20vw, 110px);
+    }
+
+    .characters.close {
+        gap: 0;
+    }
+
+    .person {
+        transform: scale(.82);
+        transform-origin: bottom center;
+        margin: 0 -5px;
+    }
+
+    .characters.hug .person:first-child {
+        transform: translateX(12px) rotate(-8deg) scale(.82);
+    }
+
+    .characters.hug .person:last-child {
+        transform: translateX(-12px) rotate(8deg) scale(.82);
+    }
+
+    .characters.run .person {
+        animation: runningMobile .25s infinite alternate;
+    }
+
+    @keyframes runningMobile {
+        from {
+            transform: translateY(0) rotate(-5deg) scale(.82);
+        }
+        to {
+            transform: translateY(-9px) rotate(5deg) scale(.82);
+        }
+    }
+
+    .dialogue {
+        top: 9%;
+        width: 92%;
+        font-size: clamp(15px, 4vw, 20px);
+        line-height: 1.5;
+    }
+
+    .name {
+        font-size: 11px;
+        letter-spacing: 2px;
+        margin-bottom: 7px;
+    }
+
+    .falling-text {
+        width: 92%;
+        font-size: clamp(15px, 4vw, 19px);
+        line-height: 1.6;
+    }
+
+    .ldr-title {
+        top: 9%;
+        font-size: clamp(17px, 4.5vw, 23px);
+    }
+
+    .ldr-dialogue {
+        top: 23%;
+        width: 94%;
+        font-size: clamp(13px, 3.5vw, 16px);
+        line-height: 1.7;
+    }
+
+    .ldr-person {
+        bottom: 19%;
+    }
+
+    .ldr-person.left {
+        left: 8%;
+    }
+
+    .ldr-person.right {
+        right: 8%;
+    }
+
+    .ldr-person .person {
+        transform: scale(.82);
+    }
 
     .controls {
-        bottom: 18px;
+        bottom: max(15px, env(safe-area-inset-bottom));
+        gap: 8px;
+    }
+
+    button {
+        padding: 11px 19px;
+        font-size: 12px;
+    }
+}
+
+/* HP KECIL */
+@media (max-width: 380px) {
+    .characters.meet {
+        gap: 65px;
+    }
+
+    .person {
+        transform: scale(.72);
+    }
+
+    .characters.hug .person:first-child {
+        transform: translateX(10px) rotate(-8deg) scale(.72);
+    }
+
+    .characters.hug .person:last-child {
+        transform: translateX(-10px) rotate(8deg) scale(.72);
+    }
+
+    .characters.run .person {
+        animation: runningSmall .25s infinite alternate;
+    }
+
+    @keyframes runningSmall {
+        from {
+            transform: translateY(0) rotate(-5deg) scale(.72);
+        }
+        to {
+            transform: translateY(-9px) rotate(5deg) scale(.72);
+        }
+    }
+
+    .ldr-person .person {
+        transform: scale(.72);
+    }
+
+    .ldr-person.left {
+        left: 4%;
+    }
+
+    .ldr-person.right {
+        right: 4%;
+    }
+
+    button {
+        padding: 10px 15px;
+        font-size: 11px;
+    }
+}
+
+/* LAYAR HP PENDEK */
+@media (max-height: 550px) {
+    .characters {
+        bottom: 13%;
+        transform-origin: bottom center;
+    }
+
+    .dialogue {
+        top: 5%;
+        font-size: clamp(14px, 2.5vw, 20px);
+    }
+
+    .ldr-title {
+        top: 5%;
+    }
+
+    .ldr-dialogue {
+        top: 19%;
+    }
+
+    .ldr-person {
+        bottom: 12%;
+    }
+
+    .controls {
+        bottom: 8px;
     }
 }
 </style>
@@ -452,7 +730,9 @@ button:hover {
     <!-- ADEGAN LDR -->
     <div class="ldr" id="ldr">
 
-        <div class="ldr-title">Kace dan Bebey, walaupun terpisah jarak...</div>
+        <div class="ldr-title">
+            Kace dan Bebey, walaupun terpisah jarak...
+        </div>
 
         <div class="ldr-dialogue" id="ldrDialogue">
             Kita tetap saling mencari dan saling menguatkan.
@@ -501,13 +781,18 @@ const characters = document.getElementById("characters");
 const ldr = document.getElementById("ldr");
 const ldrDialogue = document.getElementById("ldrDialogue");
 const startButton = document.getElementById("startButton");
+const container = document.getElementById("container");
 
 let running = false;
 let timers = [];
+let storyVersion = 0;
 
-function wait(ms) {
+function wait(ms, version) {
     return new Promise(resolve => {
-        const timer = setTimeout(resolve, ms);
+        const timer = setTimeout(() => {
+            resolve(version === storyVersion);
+        }, ms);
+
         timers.push(timer);
     });
 }
@@ -516,154 +801,165 @@ function showDialogue(name, text) {
     dialogue.classList.remove("show");
 
     setTimeout(() => {
+        if (!running) return;
+
         dialogue.innerHTML = `
             <span class="name">${name}</span>
             ${text}
         `;
+
         dialogue.classList.add("show");
     }, 300);
 }
 
-async function scene(name, text, duration = 3000) {
+async function scene(name, text, duration = 3000, version) {
+    if (version !== storyVersion) return false;
+
     showDialogue(name, text);
-    await wait(duration);
+    return await wait(duration, version);
 }
 
 async function playStory() {
     if (running) return;
 
     running = true;
+    const version = ++storyVersion;
+
     startButton.disabled = true;
     startButton.textContent = "Cerita Sedang Berjalan";
 
     characters.className = "characters meet";
     characters.style.display = "flex";
+    characters.style.animation = "none";
+
     ldr.classList.remove("show");
 
-    // ADEGAN 1: KACE DAN BEBEY BERTEMU
-    await scene(
+    // ADEGAN 1: BERTEMU
+    if (!await scene(
         "Suatu Hari",
         "Di tengah hutan yang sunyi, Kace dan Bebey tidak sengaja bertemu.",
-        3500
-    );
+        3500, version
+    )) return;
 
     // ADEGAN 2: SALING MENGENAL
     characters.className = "characters close";
 
-    await scene(
+    if (!await scene(
         "Kace dan Bebey",
         "Awalnya mereka hanyalah dua orang asing yang belum saling mengenal.",
-        3000
-    );
+        3000, version
+    )) return;
 
-    await scene(
+    if (!await scene(
         "Kace",
         "Hai, boleh kenalan?",
-        2500
-    );
+        2500, version
+    )) return;
 
-    await scene(
+    if (!await scene(
         "Bebey",
         "Tentu, dengan senang hati.",
-        2500
-    );
+        2500, version
+    )) return;
 
     // ADEGAN 3: MULAI DEKAT
-    await scene(
+    if (!await scene(
         "Perlahan...",
         "Hari demi hari berlalu, Kace dan Bebey mulai merasa nyaman satu sama lain.",
-        3500
-    );
+        3500, version
+    )) return;
 
     characters.className = "characters hug";
 
-    await scene(
+    if (!await scene(
         "Dua Hati",
         "Tanpa disadari, mereka mulai saling menyayangi.",
-        3000
-    );
+        3000, version
+    )) return;
 
-    // ADEGAN 4: SALING MENGUNGKAPKAN CINTA
+    // ADEGAN 4: MENGUNGKAPKAN CINTA
     characters.className = "characters close";
 
-    await scene(
+    if (!await scene(
         "Kace",
         "Aku sayang kamu.",
-        2500
-    );
+        2500, version
+    )) return;
 
-    await scene(
+    if (!await scene(
         "Bebey",
         "Aku lebih sayang kamu.",
-        2500
-    );
+        2500, version
+    )) return;
 
     // ADEGAN 5: BERTENGKAR
     characters.className = "characters meet";
 
-    await scene(
+    if (!await scene(
         "Namun...",
         "Tidak setiap hari berjalan dengan indah.",
-        2500
-    );
+        2500, version
+    )) return;
 
-    await scene(
+    if (!await scene(
         "Kace dan Bebey",
         "Terkadang, perbedaan dan ego membuat mereka saling menyakiti.",
-        3500
-    );
+        3500, version
+    )) return;
 
     // ADEGAN 6: MENANGIS
     characters.className = "characters cry";
 
-    await scene(
+    if (!await scene(
         "Hari yang Berat",
         "Kace dan Bebey sama-sama terluka, sama-sama kecewa, dan sama-sama menangis.",
-        3500
-    );
+        3500, version
+    )) return;
 
     // ADEGAN 7: BERPELUKAN
     characters.className = "characters hug";
 
-    await scene(
+    if (!await scene(
         "Tetapi Mereka Sadar...",
         "Tidak ada yang lebih penting daripada saling memahami.",
-        3000
-    );
+        3000, version
+    )) return;
 
-    await scene(
+    if (!await scene(
         "Sebuah Pelukan",
         "Kace dan Bebey saling mendekat dan memeluk satu sama lain.",
-        3000
-    );
+        3000, version
+    )) return;
 
     // ADEGAN 8: MEMINTA MAAF
-    await scene(
+    if (!await scene(
         "Kace",
         "Maaf ya, aku tidak ingin membuatmu sedih.",
-        3000
-    );
+        3000, version
+    )) return;
 
-    await scene(
+    if (!await scene(
         "Bebey",
         "Aku juga minta maaf. Kita belajar bersama, ya.",
-        3000
-    );
+        3000, version
+    )) return;
 
     // ADEGAN 9: TERTAWA BERSAMA
     characters.className = "characters close";
 
-    await scene(
+    if (!await scene(
         "Akhirnya...",
         "Kace dan Bebey kembali tertawa dan menikmati waktu bersama.",
-        3000
-    );
+        3000, version
+    )) return;
 
     // ADEGAN 10: BERLARI BERSAMA
     dialogue.classList.remove("show");
+
     characters.className = "characters run";
 
-    await wait(5000);
+    await wait(5000, version);
+    if (version !== storyVersion) return;
 
     characters.style.display = "none";
 
@@ -676,18 +972,21 @@ async function playStory() {
     ];
 
     for (const message of messages) {
+        if (version !== storyVersion) return;
+
         const text = document.createElement("div");
         text.className = "falling-text";
         text.textContent = message;
 
-        document.getElementById("container").appendChild(text);
+        container.appendChild(text);
 
-        await wait(5200);
+        await wait(5200, version);
+        if (version !== storyVersion) return;
 
         text.remove();
     }
 
-    // ADEGAN 12: LDR KACE DAN BEBEY
+    // ADEGAN 12: LDR
     dialogue.classList.remove("show");
     ldr.classList.add("show");
 
@@ -696,35 +995,35 @@ async function playStory() {
         mereka tetap bisa saling mendengar dan saling menjaga.
     `;
 
-    await wait(4500);
+    if (!await wait(4500, version)) return;
 
     ldrDialogue.innerHTML = `
         Jarak boleh memisahkan Kace dan Bebey,<br>
         tetapi jangan sampai membuat kita menyerah.
     `;
 
-    await wait(4500);
+    if (!await wait(4500, version)) return;
 
     ldrDialogue.innerHTML = `
         Semoga sejauh apa pun jarak kita,<br>
         Kace dan Bebey akhirnya tetap bertemu di tempat yang sama.
     `;
 
-    await wait(4500);
+    if (!await wait(4500, version)) return;
 
     ldrDialogue.innerHTML = `
         Karena yang kita inginkan bukan hubungan yang sempurna,<br>
         melainkan Kace dan Bebey yang selalu memilih untuk bertahan.
     `;
 
-    await wait(5000);
+    if (!await wait(5000, version)) return;
 
     ldrDialogue.innerHTML = `
         Sampai nanti kita tidak perlu lagi mengucapkan selamat tinggal.<br>
         Aku ingin menghabiskan hari-hariku bersama kamu.
     `;
 
-    await wait(5000);
+    if (!await wait(5000, version)) return;
 
     ldrDialogue.innerHTML = `
         Kace sayang Bebey. ❤️
@@ -736,6 +1035,7 @@ async function playStory() {
 }
 
 function restartStory() {
+    storyVersion++;
     timers.forEach(timer => clearTimeout(timer));
     timers = [];
 
@@ -746,7 +1046,7 @@ function restartStory() {
 
     characters.className = "characters meet";
     characters.style.display = "flex";
-    characters.style.transform = "";
+    characters.style.animation = "none";
 
     ldr.classList.remove("show");
 
