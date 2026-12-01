@@ -4,11 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Our Little Story ❤️</title>
+<title>Kace & Bebey</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
-
 * {
     margin: 0;
     padding: 0;
@@ -16,595 +14,392 @@
 }
 
 body {
-    font-family: 'DM Sans', sans-serif;
+    background: #101820;
     color: white;
-    background: #101b1b;
+    font-family: Arial, sans-serif;
     overflow: hidden;
 }
 
-#stage {
-    height: 100dvh;
-    min-height: 500px;
+.container {
     width: 100%;
+    height: 100vh;
+    min-height: 500px;
     position: relative;
     overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(#142536, #344b43 75%, #17291e);
-    transition: background 2s;
+    background: linear-gradient(#101b29, #203b35 70%, #14251f);
 }
 
+/* BINTANG */
 .stars {
     position: absolute;
     inset: 0;
     background-image:
-        radial-gradient(2px 2px at 10% 20%, white, transparent),
-        radial-gradient(2px 2px at 30% 10%, white, transparent),
-        radial-gradient(2px 2px at 65% 20%, white, transparent),
-        radial-gradient(2px 2px at 85% 12%, white, transparent),
-        radial-gradient(2px 2px at 50% 35%, white, transparent);
-    background-size: 220px 160px;
-    animation: twinkle 3s infinite alternate;
+        radial-gradient(2px 2px at 20% 20%, white 90%, transparent),
+        radial-gradient(1px 1px at 70% 15%, white 90%, transparent),
+        radial-gradient(2px 2px at 85% 35%, white 90%, transparent),
+        radial-gradient(1px 1px at 45% 10%, white 90%, transparent),
+        radial-gradient(2px 2px at 10% 45%, white 90%, transparent);
+    opacity: .6;
 }
 
-@keyframes twinkle {
-    from { opacity: .3; }
-    to { opacity: 1; }
-}
-
-.moon {
+/* HUTAN */
+.forest {
     position: absolute;
-    right: 13%;
-    top: 10%;
-    width: 65px;
-    height: 65px;
-    background: #fff0ce;
-    border-radius: 50%;
-    box-shadow: 0 0 40px #fff3cc88;
+    bottom: 0;
+    width: 100%;
+    height: 48%;
+    background: linear-gradient(transparent, #101d19);
 }
 
 .tree {
     position: absolute;
     bottom: 0;
-    width: 130px;
-    height: 85%;
-    background: #17352a;
-    clip-path: polygon(
-        50% 0, 100% 40%, 80% 40%, 100% 70%,
-        75% 70%, 100% 100%, 0 100%,
-        25% 70%, 0 70%, 20% 40%, 0 40%
-    );
+    width: 100px;
+    height: 260px;
+    background: #101c19;
+    clip-path: polygon(50% 0, 100% 45%, 75% 45%, 100% 75%, 65% 75%, 65% 100%, 35% 100%, 35% 75%, 0 75%, 25% 45%, 0 45%);
 }
 
-.tree.left { left: -35px; }
-.tree.right { right: -35px; }
+.tree:nth-child(1) { left: 2%; height: 280px; }
+.tree:nth-child(2) { left: 17%; height: 210px; transform: scale(.8); }
+.tree:nth-child(3) { right: 4%; height: 300px; }
+.tree:nth-child(4) { right: 20%; height: 230px; transform: scale(.85); }
 
 .ground {
     position: absolute;
     bottom: 0;
+    height: 12%;
     width: 100%;
-    height: 17%;
-    background: linear-gradient(#31563a, #142b21);
-    border-radius: 50% 50% 0 0;
+    background: linear-gradient(#263c2c, #101a17);
+    border-radius: 50% 50% 0 0 / 15% 15% 0 0;
 }
 
-#content {
-    z-index: 5;
-    position: relative;
-    width: 100%;
-    height: 100%;
+/* AREA CERITA */
+.story {
+    position: absolute;
+    inset: 0;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
     align-items: center;
-    padding: 20px;
-}
-
-.story-text {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(21px, 4vw, 34px);
-    line-height: 1.5;
-    text-align: center;
-    max-width: 750px;
-    margin-bottom: 35px;
-    text-shadow: 0 3px 15px #0008;
-    animation: fadeIn 1.2s both;
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* STICKMAN */
-
-.couple {
-    display: flex;
-    align-items: flex-end;
     justify-content: center;
-    gap: 60px;
-    height: 280px;
-    position: relative;
-    transition: 1s;
+}
+
+.characters {
+    position: absolute;
+    bottom: 13%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 100px;
+    transition: all 1s ease;
 }
 
 .person {
-    width: 105px;
-    height: 250px;
+    width: 65px;
+    height: 175px;
     position: relative;
-    transform-origin: bottom center;
-    transition: transform 1s;
+    transition: all 1s ease;
 }
 
-.person svg {
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-}
-
-.person line,
-.person circle,
-.person path {
-    stroke: #080909;
-    stroke-width: 7;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    fill: none;
-}
-
-.person circle {
-    stroke-width: 7;
-}
-
-.person .tear {
-    fill: #80d9ff;
-    stroke: none;
-    opacity: 0;
-}
-
-.person.cry .tear {
-    opacity: 1;
-    animation: tear 1s infinite;
-}
-
-@keyframes tear {
-    0% {
-        transform: translateY(0);
-        opacity: 1;
-    }
-    100% {
-        transform: translateY(25px);
-        opacity: 0;
-    }
-}
-
-/* POSITIONS */
-
-.couple.meet .boy {
-    transform: translateX(-20px);
-}
-
-.couple.meet .girl {
-    transform: translateX(20px);
-}
-
-.couple.hold {
-    gap: 0;
-}
-
-.couple.hold .boy {
-    transform: translateX(8px);
-}
-
-.couple.hold .girl {
-    transform: translateX(-8px);
-}
-
-.couple.argue {
-    gap: 90px;
-}
-
-.couple.argue .boy {
-    transform: rotate(-10deg);
-}
-
-.couple.argue .girl {
-    transform: rotate(10deg);
-}
-
-.couple.cry {
-    gap: 20px;
-}
-
-.couple.cry .boy {
-    transform: translateX(10px);
-}
-
-.couple.cry .girl {
-    transform: translateX(-10px);
-}
-
-.couple.hug {
-    gap: 0;
-}
-
-.couple.hug .boy {
-    transform: translateX(27px);
-}
-
-.couple.hug .girl {
-    transform: translateX(-27px);
-}
-
-.couple.happy .person {
-    animation: jump .7s infinite alternate;
-}
-
-.couple.happy .girl {
-    animation-delay: .3s;
-}
-
-@keyframes jump {
-    to {
-        transform: translateY(-20px);
-    }
-}
-
-/* ARM ANIMATIONS */
-
-.arms-normal { opacity: 1; }
-.arms-hold, .arms-cross, .arms-hug { opacity: 0; }
-
-.couple.hold .arms-normal,
-.couple.argue .arms-normal,
-.couple.hug .arms-normal {
-    opacity: 0;
-}
-
-.couple.hold .arms-hold { opacity: 1; }
-.couple.argue .arms-cross { opacity: 1; }
-.couple.hug .arms-hug { opacity: 1; }
-
-/* SPEECH */
-
-.speech {
+/* KEPALA */
+.head {
+    width: 42px;
+    height: 42px;
+    border: 4px solid #f5f5f5;
+    border-radius: 50%;
     position: absolute;
-    top: -60px;
+    top: 0;
+    left: 11px;
+}
+
+/* BADAN */
+.body-line {
+    position: absolute;
+    top: 40px;
+    left: 30px;
+    width: 4px;
+    height: 72px;
+    background: #f5f5f5;
+    border-radius: 5px;
+}
+
+/* TANGAN */
+.arm {
+    position: absolute;
+    top: 55px;
+    width: 4px;
+    height: 55px;
+    background: #f5f5f5;
+    border-radius: 5px;
+    transform-origin: top;
+}
+
+.arm.left {
+    left: 30px;
+    transform: rotate(35deg);
+}
+
+.arm.right {
+    left: 30px;
+    transform: rotate(-35deg);
+}
+
+/* KAKI */
+.leg {
+    position: absolute;
+    top: 108px;
+    left: 30px;
+    width: 4px;
+    height: 60px;
+    background: #f5f5f5;
+    border-radius: 5px;
+    transform-origin: top;
+}
+
+.leg.left {
+    transform: rotate(25deg);
+}
+
+.leg.right {
+    transform: rotate(-25deg);
+}
+
+/* GERAKAN */
+.characters.meet {
+    gap: 180px;
+}
+
+.characters.close {
+    gap: 15px;
+}
+
+.characters.hug {
+    gap: 0;
+}
+
+.characters.hug .person:first-child {
+    transform: translateX(15px) rotate(-8deg);
+}
+
+.characters.hug .person:last-child {
+    transform: translateX(-15px) rotate(8deg);
+}
+
+.characters.cry .person {
+    animation: shake .3s infinite alternate;
+}
+
+@keyframes shake {
+    from { transform: translateY(0); }
+    to { transform: translateY(5px); }
+}
+
+.characters.run {
+    animation: runTogether 5s linear forwards;
+}
+
+.characters.run .person {
+    animation: running .25s infinite alternate;
+}
+
+@keyframes running {
+    from { transform: translateY(0) rotate(-5deg); }
+    to { transform: translateY(-9px) rotate(5deg); }
+}
+
+@keyframes runTogether {
+    0% { transform: translateX(45vw); }
+    100% { transform: translateX(-120vw); }
+}
+
+/* TEKS CERITA */
+.dialogue {
+    position: absolute;
+    top: 12%;
     left: 50%;
     transform: translateX(-50%);
-    background: white;
-    color: #292929;
-    padding: 12px 17px;
-    border-radius: 18px;
-    font-size: 13px;
-    font-weight: 700;
-    white-space: nowrap;
-    animation: float 2s infinite;
-    z-index: 10;
-}
-
-@keyframes float {
-    50% {
-        transform: translate(-50%, -8px);
-    }
-}
-
-.speech:after {
-    content: "";
-    position: absolute;
-    bottom: -8px;
-    left: 50%;
-    border: 9px solid transparent;
-    border-top-color: white;
-    border-bottom: 0;
-}
-
-/* HEARTS */
-
-.heart {
-    position: absolute;
-    font-size: 25px;
-    animation: heartFly 3s forwards;
-    pointer-events: none;
-}
-
-@keyframes heartFly {
-    0% {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    30% { opacity: 1; }
-    100% {
-        opacity: 0;
-        transform: translateY(-100px);
-    }
-}
-
-/* RUNNING TOGETHER */
-
-.couple.run {
-    position: absolute;
-    left: 50%;
-    bottom: 14%;
-    height: 250px;
-    gap: 18px;
-    width: max-content;
-    animation: runAcross 6s linear infinite;
-}
-
-@keyframes runAcross {
-    0% {
-        transform: translateX(65vw);
-    }
-    100% {
-        transform: translateX(-120vw);
-    }
-}
-
-.couple.run .person {
-    animation: runBounce .25s infinite alternate;
-}
-
-.couple.run .girl {
-    animation-delay: .12s;
-}
-
-@keyframes runBounce {
-    from {
-        transform: translateY(0) rotate(-5deg);
-    }
-    to {
-        transform: translateY(-15px) rotate(5deg);
-    }
-}
-
-/* RUNNING LEGS AND ARMS */
-
-.couple.run .run-leg-one {
-    transform-origin: 55px 180px;
-    animation: legOne .3s infinite alternate;
-}
-
-.couple.run .run-leg-two {
-    transform-origin: 55px 180px;
-    animation: legTwo .3s infinite alternate;
-}
-
-.couple.run .run-arm-one {
-    transform-origin: 55px 105px;
-    animation: armOne .3s infinite alternate;
-}
-
-.couple.run .run-arm-two {
-    transform-origin: 55px 105px;
-    animation: armTwo .3s infinite alternate;
-}
-
-@keyframes legOne {
-    from { transform: rotate(-35deg); }
-    to { transform: rotate(35deg); }
-}
-
-@keyframes legTwo {
-    from { transform: rotate(35deg); }
-    to { transform: rotate(-35deg); }
-}
-
-@keyframes armOne {
-    from { transform: rotate(30deg); }
-    to { transform: rotate(-30deg); }
-}
-
-@keyframes armTwo {
-    from { transform: rotate(-30deg); }
-    to { transform: rotate(30deg); }
-}
-
-.run-caption {
-    position: absolute;
-    top: 20%;
-    width: 100%;
+    width: 90%;
+    max-width: 650px;
     text-align: center;
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(22px, 4vw, 34px);
-    text-shadow: 0 3px 15px #0008;
-    animation: fadeIn 1.2s both;
+    font-size: clamp(18px, 3vw, 27px);
+    font-weight: bold;
+    line-height: 1.5;
+    color: #fff;
+    text-shadow: 0 2px 12px rgba(0,0,0,.7);
+    opacity: 0;
+    transition: opacity .7s ease;
 }
 
-/* FALLING LETTERS */
-
-#letter {
-    position: absolute;
-    inset: 0;
-    z-index: 12;
-    pointer-events: none;
+.dialogue.show {
+    opacity: 1;
 }
 
+.name {
+    display: block;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: #e6c78d;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+/* TEKS JATUH */
 .falling-text {
     position: absolute;
     top: -100px;
-    left: 5%;
+    left: 50%;
+    transform: translateX(-50%);
     width: 90%;
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(17px, 3vw, 26px);
-    line-height: 1.7;
+    max-width: 750px;
     text-align: center;
-    color: #fff0d9;
-    text-shadow: 0 3px 15px #000;
-    animation: fall 6s forwards;
+    font-size: clamp(17px, 3vw, 25px);
+    line-height: 1.5;
+    color: #fff0d3;
+    font-weight: bold;
+    text-shadow: 0 2px 12px #000;
+    animation: fallText 5s ease forwards;
 }
 
-@keyframes fall {
-    0% {
-        top: -100px;
-        opacity: 0;
-    }
+@keyframes fallText {
+    0% { top: -100px; opacity: 0; }
     15% { opacity: 1; }
     75% { opacity: 1; }
-    100% {
-        top: 75%;
-        opacity: 0;
-    }
+    100% { top: 35%; opacity: 0; }
 }
 
-/* LDR */
-
-#stage.ldr {
-    background: #1b2639;
-}
-
-.ldr-container {
+/* ADEGAN LDR */
+.ldr {
     position: absolute;
     inset: 0;
-    display: flex;
-}
-
-.room {
-    flex: 1;
-    position: relative;
-    display: flex;
-    justify-content: center;
+    display: none;
     align-items: center;
+    justify-content: center;
 }
 
-.room:first-child {
-    background: linear-gradient(#344960, #172a40);
-}
-
-.room:last-child {
-    background: linear-gradient(#55425c, #2b253d);
+.ldr.show {
+    display: flex;
 }
 
 .wall {
-    width: 15px;
+    position: absolute;
     height: 100%;
-    background: #8e7a6d;
-    box-shadow: 0 0 25px #0008;
-    z-index: 5;
+    width: 8px;
+    background: #788078;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 25px rgba(0,0,0,.6);
 }
 
 .ldr-person {
     position: absolute;
-    bottom: 15%;
-    width: 100px;
-    height: 250px;
+    bottom: 18%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
-.ldr-person svg {
-    width: 100%;
-    height: 100%;
+.ldr-person.left {
+    left: 18%;
+}
+
+.ldr-person.right {
+    right: 18%;
 }
 
 .phone {
+    width: 18px;
+    height: 30px;
+    border: 2px solid #fff;
+    border-radius: 4px;
     position: absolute;
-    top: 32%;
-    font-size: 30px;
-    animation: ring 1s infinite;
+    top: 65px;
+    right: -15px;
+    background: #283d4a;
+    transform: rotate(-15deg);
 }
 
-@keyframes ring {
-    25% { transform: rotate(-15deg); }
-    75% { transform: rotate(15deg); }
+.ldr-person.right .phone {
+    left: -15px;
+    right: auto;
+    transform: rotate(15deg);
 }
 
-.call {
-    position: absolute;
-    top: 15%;
-    background: white;
-    color: #344052;
-    padding: 12px;
-    border-radius: 15px;
-    font-size: 12px;
-    font-weight: 700;
-    max-width: 150px;
-    animation: float 2s infinite;
+.ldr-person .person {
+    transform: scale(1.05);
+    transform-origin: bottom;
 }
-
-.call.left { left: 5%; }
-.call.right { right: 5%; }
 
 .ldr-title {
     position: absolute;
-    bottom: 9%;
-    width: 100%;
+    top: 12%;
+    width: 90%;
     text-align: center;
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(21px, 4vw, 33px);
-    line-height: 1.5;
-    z-index: 10;
-    text-shadow: 0 3px 15px #000;
+    font-size: clamp(20px, 4vw, 30px);
+    font-weight: bold;
 }
 
-.replay {
+.ldr-dialogue {
     position: absolute;
-    bottom: 2%;
+    top: 25%;
+    text-align: center;
+    width: 90%;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+/* TOMBOL */
+.controls {
+    position: absolute;
+    bottom: 25px;
     left: 50%;
     transform: translateX(-50%);
-    z-index: 15;
-    border: 1px solid #ffffff77;
-    color: white;
-    background: #ffffff20;
-    padding: 12px 25px;
+    z-index: 10;
+    display: flex;
+    gap: 12px;
+}
+
+button {
+    border: none;
+    padding: 12px 24px;
     border-radius: 30px;
+    background: #e7c58a;
+    color: #18231f;
+    font-weight: bold;
     cursor: pointer;
+    font-size: 14px;
+    transition: .3s;
 }
 
-.replay:hover {
-    background: #ffffff45;
+button:hover {
+    background: #fff0d3;
+    transform: translateY(-3px);
 }
 
-@media(max-width:600px) {
+@media(max-width: 600px) {
+    .characters {
+        gap: 65px;
+        bottom: 17%;
+    }
+
+    .characters.meet {
+        gap: 100px;
+    }
+
     .person {
-        width: 85px;
-        height: 220px;
+        transform: scale(.85);
+        transform-origin: bottom;
     }
 
-    .couple {
-        height: 240px;
-        gap: 35px;
+    .tree {
+        transform: scale(.7);
+        transform-origin: bottom;
     }
 
-    .couple.argue {
-        gap: 60px;
-    }
+    .ldr-person.left { left: 8%; }
+    .ldr-person.right { right: 8%; }
 
-    .story-text {
-        font-size: 22px;
-    }
-
-    .moon {
-        width: 50px;
-        height: 50px;
-    }
-
-    .call {
-        font-size: 10px;
-        max-width: 110px;
-    }
-
-    .couple.run {
-        height: 220px;
-    }
-}
-
-@media(max-height:600px) {
-    .person {
-        height: 190px;
-    }
-
-    .couple {
-        height: 205px;
-    }
-
-    .story-text {
-        margin-bottom: 10px;
+    .controls {
+        bottom: 18px;
     }
 }
 </style>
@@ -612,414 +407,354 @@ body {
 
 <body>
 
-<div id="stage">
+<div class="container" id="container">
+
     <div class="stars"></div>
-    <div class="moon"></div>
-    <div class="tree left"></div>
-    <div class="tree right"></div>
+
+    <div class="forest">
+        <div class="tree"></div>
+        <div class="tree"></div>
+        <div class="tree"></div>
+        <div class="tree"></div>
+    </div>
+
     <div class="ground"></div>
 
-    <div id="content"></div>
-    <div id="letter"></div>
+    <div class="story" id="story">
+
+        <div class="dialogue" id="dialogue"></div>
+
+        <div class="characters meet" id="characters">
+
+            <!-- KACE -->
+            <div class="person" id="kace">
+                <div class="head"></div>
+                <div class="body-line"></div>
+                <div class="arm left"></div>
+                <div class="arm right"></div>
+                <div class="leg left"></div>
+                <div class="leg right"></div>
+            </div>
+
+            <!-- BEBEY -->
+            <div class="person" id="bebey">
+                <div class="head"></div>
+                <div class="body-line"></div>
+                <div class="arm left"></div>
+                <div class="arm right"></div>
+                <div class="leg left"></div>
+                <div class="leg right"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ADEGAN LDR -->
+    <div class="ldr" id="ldr">
+
+        <div class="ldr-title">Kace dan Bebey, walaupun terpisah jarak...</div>
+
+        <div class="ldr-dialogue" id="ldrDialogue">
+            Kita tetap saling mencari dan saling menguatkan.
+        </div>
+
+        <div class="wall"></div>
+
+        <!-- KACE -->
+        <div class="ldr-person left">
+            <div class="person">
+                <div class="head"></div>
+                <div class="body-line"></div>
+                <div class="arm left"></div>
+                <div class="arm right"></div>
+                <div class="leg left"></div>
+                <div class="leg right"></div>
+            </div>
+            <div class="phone"></div>
+        </div>
+
+        <!-- BEBEY -->
+        <div class="ldr-person right">
+            <div class="person">
+                <div class="head"></div>
+                <div class="body-line"></div>
+                <div class="arm left"></div>
+                <div class="arm right"></div>
+                <div class="leg left"></div>
+                <div class="leg right"></div>
+            </div>
+            <div class="phone"></div>
+        </div>
+
+    </div>
+
+    <div class="controls">
+        <button id="startButton" onclick="playStory()">Mulai Cerita</button>
+        <button onclick="restartStory()">Ulangi</button>
+    </div>
+
 </div>
 
 <script>
-
-/* =================================
-   MEMBUAT KARAKTER STICKMAN
-================================= */
-
-function person(gender, cry = false) {
-
-    const isBoy = gender === 'boy';
-
-    return `
-    <div class="person ${isBoy ? 'boy' : 'girl'} ${cry ? 'cry' : ''}">
-    <svg viewBox="0 0 110 260">
-
-        <!-- KEPALA -->
-        <circle cx="55" cy="40" r="35"/>
-
-        <!-- BADAN -->
-        <line x1="55" y1="75" x2="55" y2="180"/>
-
-        <!-- TANGAN NORMAL -->
-        <g class="arms-normal">
-            <line x1="55" y1="105" x2="12" y2="65"/>
-            <line x1="55" y1="105" x2="98" y2="65"/>
-        </g>
-
-        <!-- TANGAN BERGANDENGAN -->
-        <g class="arms-hold">
-            <line x1="55" y1="105" x2="${isBoy ? 95 : 15}" y2="120"/>
-            <line x1="55" y1="105" x2="${isBoy ? 95 : 15}" y2="120"/>
-        </g>
-
-        <!-- TANGAN MENYILANG -->
-        <g class="arms-cross">
-            <line x1="55" y1="105" x2="90" y2="145"/>
-            <line x1="90" y1="145" x2="25" y2="145"/>
-            <line x1="55" y1="105" x2="20" y2="145"/>
-            <line x1="20" y1="145" x2="85" y2="145"/>
-        </g>
-
-        <!-- TANGAN MEMELUK -->
-        <g class="arms-hug">
-            <path d="M55 105 Q${isBoy ? 100 : 10} 95 ${isBoy ? 95 : 15} 155"/>
-            <path d="M55 105 Q${isBoy ? 90 : 20} 155 55 160"/>
-        </g>
-
-        <!-- TANGAN BERLARI -->
-        <g class="arms-run">
-            <line class="run-arm-one" x1="55" y1="105" x2="15" y2="140"/>
-            <line class="run-arm-two" x1="55" y1="105" x2="95" y2="140"/>
-        </g>
-
-        <!-- KAKI NORMAL -->
-        <g class="legs-normal">
-            <line x1="55" y1="180" x2="20" y2="250"/>
-            <line x1="55" y1="180" x2="90" y2="250"/>
-        </g>
-
-        <!-- KAKI BERLARI -->
-        <g class="legs-run">
-            <line class="run-leg-one" x1="55" y1="180" x2="20" y2="250"/>
-            <line class="run-leg-two" x1="55" y1="180" x2="90" y2="250"/>
-        </g>
-
-        <!-- AIR MATA -->
-        <path class="tear" d="M22 65 Q14 83 23 89 Q33 82 22 65Z"/>
-        <path class="tear" d="M88 65 Q80 83 89 89 Q99 82 88 65Z"/>
-
-    </svg>
-    </div>`;
-}
-
-/* =================================
-   DATA ADEGAN CERITA
-================================= */
-
-const scenes = [
-
-    {
-        text: "Sometimes, two strangers meet in the middle of a forest...",
-        pose: "meet",
-        duration: 5000
-    },
-
-    {
-        text: "They slowly approached each other and started getting to know one another.",
-        pose: "meet",
-        speech: "Hi! What's your name?",
-        duration: 5500
-    },
-
-    {
-        text: "And without realizing it, they started falling in love.",
-        pose: "hold",
-        speech: "I LOVE U ❤️",
-        extra: "I LOVE U MORE 💗",
-        duration: 6500
-    },
-
-    {
-        text: "But not every day is filled with happiness...",
-        pose: "argue",
-        speech: "I'm angry with you!",
-        extra: "I'm angry too!",
-        duration: 5500
-    },
-
-    {
-        text: "Sometimes, their egos made them hurt each other. Until they both cried.",
-        pose: "cry",
-        speech: "I don't want to fight anymore...",
-        duration: 5500
-    },
-
-    {
-        text: "But in the end, they still wanted to be together.",
-        pose: "hug",
-        speech: "Come here... ❤️",
-        duration: 5000
-    },
-
-    {
-        text: "They hugged each other and said sorry.",
-        pose: "hug",
-        speech: "I'm sorry. I love you.",
-        extra: "I love you too.",
-        duration: 5000
-    },
-
-    {
-        text: "And finally, they laughed and smiled together again.",
-        pose: "happy",
-        speech: "Hehehe! ❤️",
-        duration: 5000
-    }
-
-];
-
-/* =================================
-   MENAMPILKAN ADEGAN
-================================= */
-
-function render(s) {
-
-    stage.classList.remove('ldr');
-
-    content.innerHTML = `
-        <div class="story-text">${s.text}</div>
-
-        <div class="couple ${s.pose}">
-
-            ${person('boy', s.pose === 'cry')}
-            ${person('girl', s.pose === 'cry')}
-
-            ${s.speech ? `<div class="speech">${s.speech}</div>` : ''}
-
-            ${s.extra ? `<div class="speech" style="top:-110px">${s.extra}</div>` : ''}
-
-        </div>
-    `;
-
-    if (
-        s.pose === 'hold' ||
-        s.pose === 'hug' ||
-        s.pose === 'happy'
-    ) {
-        hearts();
-    }
-}
-
-/* =================================
-   HATI BERTERBANGAN
-================================= */
-
-function hearts() {
-
-    for (let i = 0; i < 7; i++) {
-
-        const h = document.createElement('div');
-
-        h.className = 'heart';
-        h.innerText = '❤️';
-
-        h.style.left = (15 + Math.random() * 70) + '%';
-        h.style.top = (40 + Math.random() * 30) + '%';
-
-        letter.appendChild(h);
-
-        later(() => h.remove(), 3000);
-    }
-}
-
-/* =================================
-   ADEGAN BERLARI BERSAMA
-================================= */
-
-function showRunning() {
-
-    stage.classList.remove('ldr');
-
-    content.innerHTML = `
-
-        <div class="run-caption">
-            And we keep making memories together... ❤️
-            <div style="font-size:14px;margin-top:12px;letter-spacing:2px">
-                HAPPY MOMENTS WITH YOU
-            </div>
-        </div>
-
-        <div class="couple run">
-
-            ${person('boy')}
-            ${person('girl')}
-
-        </div>
-    `;
-
-    // Ganti tangan dan kaki menjadi gerakan berlari
-    document.querySelectorAll('.person').forEach(p => {
-
-        p.querySelector('.arms-normal').style.opacity = '0';
-        p.querySelector('.arms-run').style.opacity = '1';
-
-        p.querySelector('.legs-normal').style.opacity = '0';
-        p.querySelector('.legs-run').style.opacity = '1';
-
-    });
-
-}
-
-/* =================================
-   TULISAN ROMANTIS
-================================= */
-
-const paragraphs = [
-
-    "Seberapa banyak nantinya kita bertengkar",
-
-    "Semoga kita selalu tau kalau tujuan kita nanti akan hidup bersama",
-
-    "Pada dasarnya tidak ada hubungan yang tidak diliputi rasa sakit dan lelah",
-
-    "Tapi aku percaya sama kamu, rasa bahagia dan tenang akan mengalahkan semua rasa sakit"
-
-];
-
-function showLetter() {
-
-    content.innerHTML = `
-        <div class="story-text">
-            A little promise for us... ❤️
-        </div>
-
-        <div style="font-size:65px;animation:float 2s infinite">
-            💌
-        </div>
-    `;
-
-    letter.innerHTML = '';
-
-    paragraphs.forEach((p, i) => {
-
-        later(() => {
-
-            const el = document.createElement('div');
-
-            el.className = 'falling-text';
-            el.textContent = p;
-
-            letter.appendChild(el);
-
-            later(() => el.remove(), 6000);
-
-        }, i * 4500);
-
-    });
-
-}
-
-/* =================================
-   ADEGAN LDR
-================================= */
-
-function showLDR() {
-
-    stage.classList.add('ldr');
-
-    content.innerHTML = `
-
-        <div class="ldr-container">
-
-            <div class="room">
-
-                <div class="call left">
-                    I miss you so much ❤️
-                </div>
-
-                <div class="phone">📱</div>
-
-                <div class="ldr-person">
-                    ${person('boy')}
-                </div>
-
-            </div>
-
-            <div class="wall"></div>
-
-            <div class="room">
-
-                <div class="call right">
-                    I miss you more! 💗
-                </div>
-
-                <div class="phone">📱</div>
-
-                <div class="ldr-person">
-                    ${person('girl')}
-                </div>
-
-            </div>
-
-        </div>
-
-        <div class="ldr-title">
-            Even miles apart,<br>
-            my heart will always choose you. ❤️
-        </div>
-
-        <button class="replay" onclick="restart()">
-            Replay Our Story ↻
-        </button>
-
-    `;
-
-    letter.innerHTML = '';
-
-}
-
-/* =================================
-   TIMER
-================================= */
-
-function later(fn, ms) {
-
-    timers.push(setTimeout(fn, ms));
-
-}
-
-/* =================================
-   MENJALANKAN SEMUA CERITA
-================================= */
-
+const dialogue = document.getElementById("dialogue");
+const characters = document.getElementById("characters");
+const ldr = document.getElementById("ldr");
+const ldrDialogue = document.getElementById("ldrDialogue");
+const startButton = document.getElementById("startButton");
+
+let running = false;
 let timers = [];
 
-function play() {
+function wait(ms) {
+    return new Promise(resolve => {
+        const timer = setTimeout(resolve, ms);
+        timers.push(timer);
+    });
+}
 
-    timers.forEach(clearTimeout);
+function showDialogue(name, text) {
+    dialogue.classList.remove("show");
+
+    setTimeout(() => {
+        dialogue.innerHTML = `
+            <span class="name">${name}</span>
+            ${text}
+        `;
+        dialogue.classList.add("show");
+    }, 300);
+}
+
+async function scene(name, text, duration = 3000) {
+    showDialogue(name, text);
+    await wait(duration);
+}
+
+async function playStory() {
+    if (running) return;
+
+    running = true;
+    startButton.disabled = true;
+    startButton.textContent = "Cerita Sedang Berjalan";
+
+    characters.className = "characters meet";
+    characters.style.display = "flex";
+    ldr.classList.remove("show");
+
+    // ADEGAN 1: KACE DAN BEBEY BERTEMU
+    await scene(
+        "Suatu Hari",
+        "Di tengah hutan yang sunyi, Kace dan Bebey tidak sengaja bertemu.",
+        3500
+    );
+
+    // ADEGAN 2: SALING MENGENAL
+    characters.className = "characters close";
+
+    await scene(
+        "Kace dan Bebey",
+        "Awalnya mereka hanyalah dua orang asing yang belum saling mengenal.",
+        3000
+    );
+
+    await scene(
+        "Kace",
+        "Hai, boleh kenalan?",
+        2500
+    );
+
+    await scene(
+        "Bebey",
+        "Tentu, dengan senang hati.",
+        2500
+    );
+
+    // ADEGAN 3: MULAI DEKAT
+    await scene(
+        "Perlahan...",
+        "Hari demi hari berlalu, Kace dan Bebey mulai merasa nyaman satu sama lain.",
+        3500
+    );
+
+    characters.className = "characters hug";
+
+    await scene(
+        "Dua Hati",
+        "Tanpa disadari, mereka mulai saling menyayangi.",
+        3000
+    );
+
+    // ADEGAN 4: SALING MENGUNGKAPKAN CINTA
+    characters.className = "characters close";
+
+    await scene(
+        "Kace",
+        "Aku sayang kamu.",
+        2500
+    );
+
+    await scene(
+        "Bebey",
+        "Aku lebih sayang kamu.",
+        2500
+    );
+
+    // ADEGAN 5: BERTENGKAR
+    characters.className = "characters meet";
+
+    await scene(
+        "Namun...",
+        "Tidak setiap hari berjalan dengan indah.",
+        2500
+    );
+
+    await scene(
+        "Kace dan Bebey",
+        "Terkadang, perbedaan dan ego membuat mereka saling menyakiti.",
+        3500
+    );
+
+    // ADEGAN 6: MENANGIS
+    characters.className = "characters cry";
+
+    await scene(
+        "Hari yang Berat",
+        "Kace dan Bebey sama-sama terluka, sama-sama kecewa, dan sama-sama menangis.",
+        3500
+    );
+
+    // ADEGAN 7: BERPELUKAN
+    characters.className = "characters hug";
+
+    await scene(
+        "Tetapi Mereka Sadar...",
+        "Tidak ada yang lebih penting daripada saling memahami.",
+        3000
+    );
+
+    await scene(
+        "Sebuah Pelukan",
+        "Kace dan Bebey saling mendekat dan memeluk satu sama lain.",
+        3000
+    );
+
+    // ADEGAN 8: MEMINTA MAAF
+    await scene(
+        "Kace",
+        "Maaf ya, aku tidak ingin membuatmu sedih.",
+        3000
+    );
+
+    await scene(
+        "Bebey",
+        "Aku juga minta maaf. Kita belajar bersama, ya.",
+        3000
+    );
+
+    // ADEGAN 9: TERTAWA BERSAMA
+    characters.className = "characters close";
+
+    await scene(
+        "Akhirnya...",
+        "Kace dan Bebey kembali tertawa dan menikmati waktu bersama.",
+        3000
+    );
+
+    // ADEGAN 10: BERLARI BERSAMA
+    dialogue.classList.remove("show");
+    characters.className = "characters run";
+
+    await wait(5000);
+
+    characters.style.display = "none";
+
+    // ADEGAN 11: KATA-KATA ROMANTIS
+    const messages = [
+        "Seberapa banyak nantinya kita bertengkar,",
+        "Semoga kita selalu tahu kalau tujuan kita nanti adalah hidup bersama.",
+        "Pada dasarnya, tidak ada hubungan yang tidak diliputi rasa sakit dan lelah.",
+        "Tapi aku percaya sama kamu, rasa bahagia dan tenang akan mengalahkan semua rasa sakit."
+    ];
+
+    for (const message of messages) {
+        const text = document.createElement("div");
+        text.className = "falling-text";
+        text.textContent = message;
+
+        document.getElementById("container").appendChild(text);
+
+        await wait(5200);
+
+        text.remove();
+    }
+
+    // ADEGAN 12: LDR KACE DAN BEBEY
+    dialogue.classList.remove("show");
+    ldr.classList.add("show");
+
+    ldrDialogue.innerHTML = `
+        Walaupun sekarang Kace dan Bebey tidak selalu bisa bersama,<br>
+        mereka tetap bisa saling mendengar dan saling menjaga.
+    `;
+
+    await wait(4500);
+
+    ldrDialogue.innerHTML = `
+        Jarak boleh memisahkan Kace dan Bebey,<br>
+        tetapi jangan sampai membuat kita menyerah.
+    `;
+
+    await wait(4500);
+
+    ldrDialogue.innerHTML = `
+        Semoga sejauh apa pun jarak kita,<br>
+        Kace dan Bebey akhirnya tetap bertemu di tempat yang sama.
+    `;
+
+    await wait(4500);
+
+    ldrDialogue.innerHTML = `
+        Karena yang kita inginkan bukan hubungan yang sempurna,<br>
+        melainkan Kace dan Bebey yang selalu memilih untuk bertahan.
+    `;
+
+    await wait(5000);
+
+    ldrDialogue.innerHTML = `
+        Sampai nanti kita tidak perlu lagi mengucapkan selamat tinggal.<br>
+        Aku ingin menghabiskan hari-hariku bersama kamu.
+    `;
+
+    await wait(5000);
+
+    ldrDialogue.innerHTML = `
+        Kace sayang Bebey. ❤️
+    `;
+
+    running = false;
+    startButton.disabled = false;
+    startButton.textContent = "Putar Kembali";
+}
+
+function restartStory() {
+    timers.forEach(timer => clearTimeout(timer));
     timers = [];
 
-    letter.innerHTML = '';
+    running = false;
 
-    stage.classList.remove('ldr');
+    dialogue.classList.remove("show");
+    dialogue.innerHTML = "";
 
-    let time = 0;
+    characters.className = "characters meet";
+    characters.style.display = "flex";
+    characters.style.transform = "";
 
-    // Adegan 1 sampai 8
-    scenes.forEach(s => {
+    ldr.classList.remove("show");
 
-        later(() => render(s), time);
+    document.querySelectorAll(".falling-text").forEach(el => el.remove());
 
-        time += s.duration;
-
-    });
-
-    // Adegan 9: berlari bersama
-    later(showRunning, time);
-
-    time += 10000;
-
-    // Adegan 10: tulisan romantis
-    later(showLetter, time);
-
-    time += 19000;
-
-    // Adegan 11: LDR
-    later(showLDR, time);
-
+    startButton.disabled = false;
+    startButton.textContent = "Mulai Cerita";
 }
-
-/* ULANG CERITA */
-
-function restart() {
-    play();
-}
-
-play();
-
 </script>
 
 </body>
