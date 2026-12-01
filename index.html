@@ -4,8 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#101820">
-<title>Kace & Bebey</title>
+<title>Kisah Kita</title>
 
 <style>
 * {
@@ -14,28 +13,21 @@
     box-sizing: border-box;
 }
 
-html, body {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    font-family: Arial, sans-serif;
+body {
     background: #101820;
     color: white;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
 }
 
 .container {
-    position: relative;
     width: 100%;
     height: 100vh;
     height: 100svh;
     min-height: 420px;
+    position: relative;
     overflow: hidden;
-    isolation: isolate;
-    background: linear-gradient(
-        #101b29 0%,
-        #203b35 70%,
-        #14251f 100%
-    );
+    background: linear-gradient(#101b29, #203b35 70%, #14251f);
 }
 
 /* BINTANG */
@@ -49,7 +41,6 @@ html, body {
         radial-gradient(1px 1px at 45% 10%, white 90%, transparent),
         radial-gradient(2px 2px at 10% 45%, white 90%, transparent);
     opacity: .6;
-    pointer-events: none;
 }
 
 /* HUTAN */
@@ -59,7 +50,6 @@ html, body {
     width: 100%;
     height: 48%;
     background: linear-gradient(transparent, #101d19);
-    pointer-events: none;
 }
 
 .tree {
@@ -69,34 +59,16 @@ html, body {
     height: 260px;
     background: #101c19;
     clip-path: polygon(
-        50% 0, 100% 45%, 75% 45%,
-        100% 75%, 65% 75%, 65% 100%,
-        35% 100%, 35% 75%, 0 75%,
-        25% 45%, 0 45%
+        50% 0, 100% 45%, 75% 45%, 100% 75%,
+        65% 75%, 65% 100%, 35% 100%, 35% 75%,
+        0 75%, 25% 45%, 0 45%
     );
 }
 
-.tree:nth-child(1) {
-    left: 2%;
-    height: 280px;
-}
-
-.tree:nth-child(2) {
-    left: 17%;
-    height: 210px;
-    transform: scale(.8);
-}
-
-.tree:nth-child(3) {
-    right: 4%;
-    height: 300px;
-}
-
-.tree:nth-child(4) {
-    right: 20%;
-    height: 230px;
-    transform: scale(.85);
-}
+.tree:nth-child(1) { left: 2%; height: 280px; }
+.tree:nth-child(2) { left: 17%; height: 210px; transform: scale(.8); }
+.tree:nth-child(3) { right: 4%; height: 300px; }
+.tree:nth-child(4) { right: 20%; height: 230px; transform: scale(.85); }
 
 .ground {
     position: absolute;
@@ -114,29 +86,26 @@ html, body {
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 2;
 }
 
 /* KARAKTER */
 .characters {
     position: absolute;
-    bottom: 15%;
-    left: 0;
+    bottom: 13%;
     width: 100%;
     display: flex;
     justify-content: center;
     align-items: flex-end;
-    gap: clamp(35px, 10vw, 100px);
-    transition: gap 1s ease;
-    will-change: transform;
+    gap: 15px;
+    transition: all 1s ease;
 }
 
 .person {
     width: 65px;
     height: 175px;
     position: relative;
-    flex: 0 0 65px;
-    transition: transform 1s ease;
+    flex-shrink: 0;
+    transition: all 1s ease;
 }
 
 /* KEPALA */
@@ -203,12 +172,12 @@ html, body {
 }
 
 /* GERAKAN KARAKTER */
-.characters.meet {
-    gap: clamp(75px, 18vw, 180px);
+.characters.close {
+    gap: 15px;
 }
 
-.characters.close {
-    gap: clamp(0px, 2vw, 15px);
+.characters.meet {
+    gap: 180px;
 }
 
 .characters.hug {
@@ -228,14 +197,11 @@ html, body {
 }
 
 @keyframes shake {
-    from {
-        transform: translateY(0);
-    }
-    to {
-        transform: translateY(5px);
-    }
+    from { transform: translateY(0); }
+    to { transform: translateY(5px); }
 }
 
+/* BERLARI */
 .characters.run {
     animation: runTogether 5s linear forwards;
 }
@@ -245,41 +211,32 @@ html, body {
 }
 
 @keyframes running {
-    from {
-        transform: translateY(0) rotate(-5deg);
-    }
-    to {
-        transform: translateY(-9px) rotate(5deg);
-    }
+    from { transform: translateY(0) rotate(-5deg); }
+    to { transform: translateY(-9px) rotate(5deg); }
 }
 
 @keyframes runTogether {
-    0% {
-        transform: translateX(45vw);
-    }
-    100% {
-        transform: translateX(-120vw);
-    }
+    0% { transform: translateX(45vw); }
+    100% { transform: translateX(-120vw); }
 }
 
-/* TEKS CERITA */
+/* DIALOG */
 .dialogue {
     position: absolute;
-    top: 11%;
+    top: 12%;
     left: 50%;
     transform: translateX(-50%);
-    width: min(90%, 650px);
-    padding: 0 8px;
+    width: 90%;
+    max-width: 650px;
     text-align: center;
-    font-size: clamp(16px, 2.7vw, 27px);
+    font-size: clamp(18px, 3vw, 27px);
     font-weight: bold;
     line-height: 1.5;
     color: #fff;
     text-shadow: 0 2px 12px rgba(0,0,0,.7);
     opacity: 0;
     transition: opacity .7s ease;
-    overflow-wrap: break-word;
-    z-index: 5;
+    z-index: 2;
 }
 
 .dialogue.show {
@@ -288,76 +245,56 @@ html, body {
 
 .name {
     display: block;
-    font-size: clamp(11px, 1.5vw, 13px);
+    font-size: 13px;
     letter-spacing: 3px;
     color: #e6c78d;
     margin-bottom: 10px;
     text-transform: uppercase;
 }
 
-/* TEKS JATUH */
+/* KATA-KATA YANG MUNCUL */
 .falling-text {
     position: absolute;
     top: -100px;
     left: 50%;
     transform: translateX(-50%);
-    width: min(90%, 750px);
-    padding: 0 10px;
+    width: 90%;
+    max-width: 750px;
     text-align: center;
-    font-size: clamp(16px, 2.8vw, 25px);
+    font-size: clamp(17px, 3vw, 25px);
     line-height: 1.5;
     color: #fff0d3;
     font-weight: bold;
     text-shadow: 0 2px 12px #000;
     animation: fallText 5s ease forwards;
-    z-index: 6;
-    overflow-wrap: break-word;
+    z-index: 3;
 }
 
 @keyframes fallText {
-    0% {
-        top: -100px;
-        opacity: 0;
-    }
-    15% {
-        opacity: 1;
-    }
-    75% {
-        opacity: 1;
-    }
-    100% {
-        top: 35%;
-        opacity: 0;
-    }
+    0% { top: -100px; opacity: 0; }
+    15% { opacity: 1; }
+    75% { opacity: 1; }
+    100% { top: 35%; opacity: 0; }
 }
 
-/* ADEGAN LDR */
+/* ADEGAN JARAK JAUH */
 .ldr {
     position: absolute;
     inset: 0;
     display: none;
     align-items: center;
     justify-content: center;
-    z-index: 4;
 }
 
 .ldr.show {
     display: flex;
 }
 
-.wall {
-    position: absolute;
-    height: 100%;
-    width: 8px;
-    background: #788078;
-    left: 50%;
-    transform: translateX(-50%);
-    box-shadow: 0 0 25px rgba(0,0,0,.6);
-}
+/* GARIS TEMBOK SUDAH DIHILANGKAN */
 
 .ldr-person {
     position: absolute;
-    bottom: 17%;
+    bottom: 18%;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -396,37 +333,35 @@ html, body {
 
 .ldr-title {
     position: absolute;
-    top: 11%;
-    width: min(90%, 700px);
-    padding: 0 10px;
+    top: 12%;
+    width: 90%;
     text-align: center;
-    font-size: clamp(18px, 3.5vw, 30px);
+    font-size: clamp(20px, 4vw, 30px);
     font-weight: bold;
-    line-height: 1.5;
 }
 
 .ldr-dialogue {
     position: absolute;
     top: 25%;
     text-align: center;
-    width: min(90%, 700px);
-    padding: 0 10px;
-    font-size: clamp(14px, 2.5vw, 18px);
+    width: 90%;
+    max-width: 750px;
+    font-size: clamp(16px, 2.5vw, 20px);
     line-height: 1.8;
+    padding: 0 10px;
 }
 
 /* TOMBOL */
 .controls {
     position: absolute;
-    bottom: max(20px, env(safe-area-inset-bottom));
+    bottom: max(25px, env(safe-area-inset-bottom));
     left: 50%;
     transform: translateX(-50%);
     z-index: 10;
     display: flex;
-    justify-content: center;
-    align-items: center;
     gap: 12px;
-    width: calc(100% - 24px);
+    width: max-content;
+    max-width: 95%;
 }
 
 button {
@@ -452,202 +387,141 @@ button:disabled {
     cursor: not-allowed;
 }
 
-/* TABLET */
+/* RESPONSIVE TABLET */
 @media (max-width: 900px) {
     .characters {
-        bottom: 16%;
-    }
-
-    .characters.meet {
-        gap: clamp(70px, 15vw, 130px);
+        bottom: 17%;
     }
 
     .ldr-person.left {
-        left: 13%;
+        left: 12%;
     }
 
     .ldr-person.right {
-        right: 13%;
+        right: 12%;
     }
 }
 
-/* HP */
+/* RESPONSIVE HP */
 @media (max-width: 600px) {
     .container {
         min-height: 420px;
     }
 
-    .forest {
-        height: 42%;
-    }
-
-    .tree {
-        width: 75px;
-        transform: scale(.75);
-        transform-origin: bottom;
-    }
-
-    .tree:nth-child(1) {
-        left: -10px;
-    }
-
-    .tree:nth-child(2) {
-        left: 12%;
-        height: 190px;
-    }
-
-    .tree:nth-child(3) {
-        right: -10px;
-    }
-
-    .tree:nth-child(4) {
-        right: 12%;
-        height: 190px;
-    }
-
     .characters {
-        bottom: 17%;
-        gap: 35px;
+        gap: 45px;
+        bottom: 19%;
     }
 
     .characters.meet {
-        gap: clamp(70px, 20vw, 110px);
-    }
-
-    .characters.close {
-        gap: 0;
+        gap: 90px;
     }
 
     .person {
-        transform: scale(.82);
-        transform-origin: bottom center;
-        margin: 0 -5px;
+        transform: scale(.85);
+        transform-origin: bottom;
     }
 
     .characters.hug .person:first-child {
-        transform: translateX(12px) rotate(-8deg) scale(.82);
+        transform: translateX(10px) rotate(-8deg) scale(.85);
     }
 
     .characters.hug .person:last-child {
-        transform: translateX(-12px) rotate(8deg) scale(.82);
+        transform: translateX(-10px) rotate(8deg) scale(.85);
     }
 
-    .characters.run .person {
-        animation: runningMobile .25s infinite alternate;
-    }
-
-    @keyframes runningMobile {
-        from {
-            transform: translateY(0) rotate(-5deg) scale(.82);
-        }
-        to {
-            transform: translateY(-9px) rotate(5deg) scale(.82);
-        }
+    .tree {
+        transform: scale(.65);
+        transform-origin: bottom;
     }
 
     .dialogue {
-        top: 9%;
+        top: 10%;
         width: 92%;
-        font-size: clamp(15px, 4vw, 20px);
-        line-height: 1.5;
+        font-size: clamp(17px, 5vw, 23px);
     }
 
     .name {
         font-size: 11px;
         letter-spacing: 2px;
-        margin-bottom: 7px;
     }
 
     .falling-text {
-        width: 92%;
-        font-size: clamp(15px, 4vw, 19px);
-        line-height: 1.6;
-    }
-
-    .ldr-title {
-        top: 9%;
-        font-size: clamp(17px, 4.5vw, 23px);
-    }
-
-    .ldr-dialogue {
-        top: 23%;
-        width: 94%;
-        font-size: clamp(13px, 3.5vw, 16px);
-        line-height: 1.7;
-    }
-
-    .ldr-person {
-        bottom: 19%;
+        width: 88%;
+        font-size: clamp(16px, 4.5vw, 21px);
     }
 
     .ldr-person.left {
-        left: 8%;
+        left: 9%;
     }
 
     .ldr-person.right {
-        right: 8%;
+        right: 9%;
     }
 
     .ldr-person .person {
-        transform: scale(.82);
+        transform: scale(.85);
+        transform-origin: bottom;
+    }
+
+    .ldr-dialogue {
+        top: 25%;
+        font-size: 16px;
     }
 
     .controls {
-        bottom: max(15px, env(safe-area-inset-bottom));
+        bottom: max(18px, env(safe-area-inset-bottom));
         gap: 8px;
     }
 
     button {
-        padding: 11px 19px;
+        padding: 10px 18px;
         font-size: 12px;
     }
 }
 
 /* HP KECIL */
 @media (max-width: 380px) {
-    .characters.meet {
-        gap: 65px;
+    .characters {
+        gap: 20px;
     }
 
     .person {
-        transform: scale(.72);
+        transform: scale(.75);
+        transform-origin: bottom;
     }
 
     .characters.hug .person:first-child {
-        transform: translateX(10px) rotate(-8deg) scale(.72);
+        transform: translateX(8px) rotate(-8deg) scale(.75);
     }
 
     .characters.hug .person:last-child {
-        transform: translateX(-10px) rotate(8deg) scale(.72);
-    }
-
-    .characters.run .person {
-        animation: runningSmall .25s infinite alternate;
-    }
-
-    @keyframes runningSmall {
-        from {
-            transform: translateY(0) rotate(-5deg) scale(.72);
-        }
-        to {
-            transform: translateY(-9px) rotate(5deg) scale(.72);
-        }
-    }
-
-    .ldr-person .person {
-        transform: scale(.72);
+        transform: translateX(-8px) rotate(8deg) scale(.75);
     }
 
     .ldr-person.left {
-        left: 4%;
+        left: 5%;
     }
 
     .ldr-person.right {
-        right: 4%;
+        right: 5%;
+    }
+
+    .ldr-person .person {
+        transform: scale(.75);
+        transform-origin: bottom;
+    }
+
+    .ldr-title {
+        font-size: 19px;
+    }
+
+    .ldr-dialogue {
+        font-size: 14px;
     }
 
     button {
-        padding: 10px 15px;
+        padding: 9px 15px;
         font-size: 11px;
     }
 }
@@ -656,28 +530,28 @@ button:disabled {
 @media (max-height: 550px) {
     .characters {
         bottom: 13%;
+        transform: scale(.8);
         transform-origin: bottom center;
     }
 
     .dialogue {
-        top: 5%;
-        font-size: clamp(14px, 2.5vw, 20px);
-    }
-
-    .ldr-title {
-        top: 5%;
-    }
-
-    .ldr-dialogue {
-        top: 19%;
+        top: 7%;
     }
 
     .ldr-person {
         bottom: 12%;
     }
 
+    .ldr-title {
+        top: 7%;
+    }
+
+    .ldr-dialogue {
+        top: 20%;
+    }
+
     .controls {
-        bottom: 8px;
+        bottom: 10px;
     }
 }
 </style>
@@ -702,10 +576,9 @@ button:disabled {
 
         <div class="dialogue" id="dialogue"></div>
 
-        <div class="characters meet" id="characters">
+        <div class="characters close" id="characters">
 
-            <!-- KACE -->
-            <div class="person" id="kace">
+            <div class="person">
                 <div class="head"></div>
                 <div class="body-line"></div>
                 <div class="arm left"></div>
@@ -714,8 +587,7 @@ button:disabled {
                 <div class="leg right"></div>
             </div>
 
-            <!-- BEBEY -->
-            <div class="person" id="bebey">
+            <div class="person">
                 <div class="head"></div>
                 <div class="body-line"></div>
                 <div class="arm left"></div>
@@ -727,20 +599,15 @@ button:disabled {
         </div>
     </div>
 
-    <!-- ADEGAN LDR -->
+    <!-- ADEGAN JARAK JAUH TANPA GARIS TEMBOK -->
     <div class="ldr" id="ldr">
 
-        <div class="ldr-title">
-            Kace dan Bebey, walaupun terpisah jarak...
-        </div>
+        <div class="ldr-title">Walaupun kita berjauhan...</div>
 
         <div class="ldr-dialogue" id="ldrDialogue">
-            Kita tetap saling mencari dan saling menguatkan.
+            Kita tetap saling menjaga dan saling menguatkan.
         </div>
 
-        <div class="wall"></div>
-
-        <!-- KACE -->
         <div class="ldr-person left">
             <div class="person">
                 <div class="head"></div>
@@ -753,7 +620,6 @@ button:disabled {
             <div class="phone"></div>
         </div>
 
-        <!-- BEBEY -->
         <div class="ldr-person right">
             <div class="person">
                 <div class="head"></div>
@@ -784,39 +650,33 @@ const startButton = document.getElementById("startButton");
 const container = document.getElementById("container");
 
 let running = false;
-let timers = [];
 let storyVersion = 0;
 
 function wait(ms, version) {
     return new Promise(resolve => {
-        const timer = setTimeout(() => {
+        setTimeout(() => {
             resolve(version === storyVersion);
         }, ms);
-
-        timers.push(timer);
     });
 }
 
-function showDialogue(name, text) {
+async function showDialogue(name, message, duration, version) {
     dialogue.classList.remove("show");
 
-    setTimeout(() => {
-        if (!running) return;
+    if (!(await wait(300, version))) return false;
 
-        dialogue.innerHTML = `
-            <span class="name">${name}</span>
-            ${text}
-        `;
+    dialogue.innerHTML = `
+        <span class="name">${name}</span>
+        ${message}
+    `;
 
-        dialogue.classList.add("show");
-    }, 300);
+    dialogue.classList.add("show");
+
+    return await wait(duration, version);
 }
 
-async function scene(name, text, duration = 3000, version) {
-    if (version !== storyVersion) return false;
-
-    showDialogue(name, text);
-    return await wait(duration, version);
+async function scene(name, message, duration, version) {
+    return await showDialogue(name, message, duration, version);
 }
 
 async function playStory() {
@@ -828,205 +688,171 @@ async function playStory() {
     startButton.disabled = true;
     startButton.textContent = "Cerita Sedang Berjalan";
 
-    characters.className = "characters meet";
+    dialogue.classList.remove("show");
+    dialogue.innerHTML = "";
+
+    characters.className = "characters close";
     characters.style.display = "flex";
-    characters.style.animation = "none";
+    characters.style.transform = "";
 
     ldr.classList.remove("show");
 
-    // ADEGAN 1: BERTEMU
-    if (!await scene(
-        "Suatu Hari",
-        "Di tengah hutan yang sunyi, Kace dan Bebey tidak sengaja bertemu.",
-        3500, version
-    )) return;
+    document.querySelectorAll(".falling-text").forEach(el => el.remove());
 
-    // ADEGAN 2: SALING MENGENAL
-    characters.className = "characters close";
+    // ADEGAN 1: LANGSUNG SALING MENGUNGKAPKAN CINTA
 
-    if (!await scene(
-        "Kace dan Bebey",
-        "Awalnya mereka hanyalah dua orang asing yang belum saling mengenal.",
-        3000, version
-    )) return;
-
-    if (!await scene(
-        "Kace",
-        "Hai, boleh kenalan?",
-        2500, version
-    )) return;
-
-    if (!await scene(
-        "Bebey",
-        "Tentu, dengan senang hati.",
-        2500, version
-    )) return;
-
-    // ADEGAN 3: MULAI DEKAT
-    if (!await scene(
-        "Perlahan...",
-        "Hari demi hari berlalu, Kace dan Bebey mulai merasa nyaman satu sama lain.",
-        3500, version
-    )) return;
-
-    characters.className = "characters hug";
-
-    if (!await scene(
-        "Dua Hati",
-        "Tanpa disadari, mereka mulai saling menyayangi.",
-        3000, version
-    )) return;
-
-    // ADEGAN 4: MENGUNGKAPKAN CINTA
-    characters.className = "characters close";
-
-    if (!await scene(
+    if (!(await scene(
         "Kace",
         "Aku sayang kamu.",
-        2500, version
-    )) return;
+        2800,
+        version
+    ))) return;
 
-    if (!await scene(
+    if (!(await scene(
         "Bebey",
         "Aku lebih sayang kamu.",
-        2500, version
-    )) return;
+        2800,
+        version
+    ))) return;
 
-    // ADEGAN 5: BERTENGKAR
+    // ADEGAN 2: MULAI ADA PERBEDAAN
+
     characters.className = "characters meet";
 
-    if (!await scene(
-        "Namun...",
-        "Tidak setiap hari berjalan dengan indah.",
-        2500, version
-    )) return;
+    if (!(await scene(
+        "Tapi...",
+        "Namanya juga kita, pasti ada kalanya nggak selalu sejalan.",
+        3200,
+        version
+    ))) return;
 
-    if (!await scene(
-        "Kace dan Bebey",
-        "Terkadang, perbedaan dan ego membuat mereka saling menyakiti.",
-        3500, version
-    )) return;
+    if (!(await scene(
+        "Kadang-kadang",
+        "Ada hal kecil yang bisa bikin kita salah paham.",
+        3200,
+        version
+    ))) return;
 
-    // ADEGAN 6: MENANGIS
+    // ADEGAN 3: BERTENGKAR DAN MENANGIS
+
     characters.className = "characters cry";
 
-    if (!await scene(
+    if (!(await scene(
         "Hari yang Berat",
-        "Kace dan Bebey sama-sama terluka, sama-sama kecewa, dan sama-sama menangis.",
-        3500, version
-    )) return;
+        "Kadang kita sama-sama keras kepala, sama-sama kecewa, bahkan saling menyakiti.",
+        3800,
+        version
+    ))) return;
 
-    // ADEGAN 7: BERPELUKAN
+    if (!(await scene(
+        "Tapi Kita Tahu...",
+        "Sejauh apa pun kita marah, kita tetap nggak mau kehilangan satu sama lain.",
+        3800,
+        version
+    ))) return;
+
+    // ADEGAN 4: BERPELUKAN
+
     characters.className = "characters hug";
 
-    if (!await scene(
-        "Tetapi Mereka Sadar...",
-        "Tidak ada yang lebih penting daripada saling memahami.",
-        3000, version
-    )) return;
+    if (!(await scene(
+        "Pelan-pelan...",
+        "Kita belajar buat saling memahami, bukan saling menyalahkan.",
+        3500,
+        version
+    ))) return;
 
-    if (!await scene(
-        "Sebuah Pelukan",
-        "Kace dan Bebey saling mendekat dan memeluk satu sama lain.",
-        3000, version
-    )) return;
+    if (!(await scene(
+        "Maaf Ya",
+        "Nggak apa-apa kalau kita belum sempurna, yang penting kita mau terus belajar.",
+        3800,
+        version
+    ))) return;
 
-    // ADEGAN 8: MEMINTA MAAF
-    if (!await scene(
-        "Kace",
-        "Maaf ya, aku tidak ingin membuatmu sedih.",
-        3000, version
-    )) return;
+    // ADEGAN 5: KEMBALI BERSAMA
 
-    if (!await scene(
-        "Bebey",
-        "Aku juga minta maaf. Kita belajar bersama, ya.",
-        3000, version
-    )) return;
-
-    // ADEGAN 9: TERTAWA BERSAMA
     characters.className = "characters close";
 
-    if (!await scene(
+    if (!(await scene(
         "Akhirnya...",
-        "Kace dan Bebey kembali tertawa dan menikmati waktu bersama.",
-        3000, version
-    )) return;
+        "Kita bisa kembali tertawa dan menikmati waktu bersama.",
+        3500,
+        version
+    ))) return;
 
-    // ADEGAN 10: BERLARI BERSAMA
+    // ADEGAN 6: BERLARI BERSAMA
+
     dialogue.classList.remove("show");
-
     characters.className = "characters run";
 
-    await wait(5000, version);
-    if (version !== storyVersion) return;
+    if (!(await wait(5000, version))) return;
 
     characters.style.display = "none";
 
-    // ADEGAN 11: KATA-KATA ROMANTIS
+    // ADEGAN 7: KATA-KATA ROMANTIS
+
     const messages = [
-        "Seberapa banyak nantinya kita bertengkar,",
-        "Semoga kita selalu tahu kalau tujuan kita nanti adalah hidup bersama.",
-        "Pada dasarnya, tidak ada hubungan yang tidak diliputi rasa sakit dan lelah.",
-        "Tapi aku percaya sama kamu, rasa bahagia dan tenang akan mengalahkan semua rasa sakit."
+        "Seberapa sering pun nanti kita bertengkar,",
+        "semoga kita selalu ingat kalau kita punya tujuan yang sama.",
+        "Akan ada hari yang melelahkan, ada juga hari yang bikin kita bahagia.",
+        "Tapi aku percaya, selama kita saling memilih, semuanya bisa kita lewati bersama."
     ];
 
     for (const message of messages) {
-        if (version !== storyVersion) return;
-
         const text = document.createElement("div");
+
         text.className = "falling-text";
         text.textContent = message;
 
         container.appendChild(text);
 
-        await wait(5200, version);
-        if (version !== storyVersion) return;
+        if (!(await wait(5200, version))) return;
 
         text.remove();
     }
 
-    // ADEGAN 12: LDR
+    // ADEGAN 8: JARAK JAUH
+
     dialogue.classList.remove("show");
     ldr.classList.add("show");
 
     ldrDialogue.innerHTML = `
-        Walaupun sekarang Kace dan Bebey tidak selalu bisa bersama,<br>
-        mereka tetap bisa saling mendengar dan saling menjaga.
+        Walaupun kita nggak selalu bisa bertemu,<br>
+        kita tetap bisa saling cerita dan saling menjaga.
     `;
 
-    if (!await wait(4500, version)) return;
+    if (!(await wait(4500, version))) return;
 
     ldrDialogue.innerHTML = `
-        Jarak boleh memisahkan Kace dan Bebey,<br>
-        tetapi jangan sampai membuat kita menyerah.
+        Kadang jarak memang bikin kangen,<br>
+        tapi bukan berarti kita harus menyerah.
     `;
 
-    if (!await wait(4500, version)) return;
+    if (!(await wait(4500, version))) return;
 
     ldrDialogue.innerHTML = `
-        Semoga sejauh apa pun jarak kita,<br>
-        Kace dan Bebey akhirnya tetap bertemu di tempat yang sama.
+        Semoga sejauh apa pun kita pergi,<br>
+        kita selalu punya alasan buat kembali.
     `;
 
-    if (!await wait(4500, version)) return;
+    if (!(await wait(4500, version))) return;
 
     ldrDialogue.innerHTML = `
-        Karena yang kita inginkan bukan hubungan yang sempurna,<br>
-        melainkan Kace dan Bebey yang selalu memilih untuk bertahan.
+        Kita nggak harus selalu sempurna,<br>
+        cukup terus saling mengerti dan memilih satu sama lain.
     `;
 
-    if (!await wait(5000, version)) return;
+    if (!(await wait(5000, version))) return;
 
     ldrDialogue.innerHTML = `
-        Sampai nanti kita tidak perlu lagi mengucapkan selamat tinggal.<br>
-        Aku ingin menghabiskan hari-hariku bersama kamu.
+        Aku cuma mau satu hal,<br>
+        semoga nanti kita bisa terus bersama.
     `;
 
-    if (!await wait(5000, version)) return;
+    if (!(await wait(5000, version))) return;
 
     ldrDialogue.innerHTML = `
-        Kace sayang Bebey. ❤️
+        Aku sayang kamu. ❤️
     `;
 
     running = false;
@@ -1036,17 +862,14 @@ async function playStory() {
 
 function restartStory() {
     storyVersion++;
-    timers.forEach(timer => clearTimeout(timer));
-    timers = [];
-
     running = false;
 
     dialogue.classList.remove("show");
     dialogue.innerHTML = "";
 
-    characters.className = "characters meet";
+    characters.className = "characters close";
     characters.style.display = "flex";
-    characters.style.animation = "none";
+    characters.style.transform = "";
 
     ldr.classList.remove("show");
 
